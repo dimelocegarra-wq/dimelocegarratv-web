@@ -91,9 +91,15 @@ h1 .red{color:var(--red2)}
 .ticker{position:relative;z-index:3;margin-top:50px;display:flex;align-items:stretch;background:#fff;color:var(--navy);border-top:3px solid var(--red)}
 .ticker .tag{flex:none;background:var(--red);color:#fff;padding:12px 34px 12px 22px;font-size:1.15rem;display:flex;align-items:center;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
 .ticker .track{overflow:hidden;flex:1;display:flex;align-items:center}
-.ticker .move{display:flex;gap:46px;white-space:nowrap;animation:tick 38s linear infinite;padding-left:30px}
-.ticker .move span{font-size:1.15rem;display:flex;align-items:center;gap:46px}
-.ticker .move span::after{content:"◆";color:var(--red);font-size:.7rem}
+.ticker .move{display:flex;width:max-content;gap:64px;white-space:nowrap;animation:tick 20s linear infinite;padding-left:30px}
+.ticker .move span{font-family:'Barlow Condensed';font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:1.6rem;padding:10px 0;display:flex;flex:none;align-items:center;gap:64px}
+.ticker .move span::after{content:"◆";color:var(--red);font-size:.9rem}
+.media .play{display:block;position:relative}
+.media .play::after{content:"▶";position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:rgba(227,25,45,.92);color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;padding-left:6px;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:transform .2s}
+.media .play:hover::after{transform:scale(1.1)}
+.media .cap .btn{align-self:flex-start;margin-top:18px}
+.cov .book{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.cov .book p{margin:0 0 12px}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 section{padding:100px 0;position:relative}
@@ -222,6 +228,7 @@ footer .tv{color:#fff;font-size:1.1rem}
   .grid4,.formats,.plats{grid-template-columns:1fr}
   .brand span{display:none}
   .ticker .tag{font-size:1rem;padding:10px 26px 10px 14px}
+  .ticker .move span{font-size:1.3rem}
   .bc{gap:14px;padding:14px}
   .bc img{width:80px;height:80px}.bc img.wide{width:120px;height:72px}
 }
@@ -334,11 +341,12 @@ footer .tv{color:#fff;font-size:1.1rem}
       </div>
     </div>
     <figure class="media rv">
-      <img src="img/petrocelli.jpg" alt="Juan Cegarra entrevistado por Fernando Petrocelli en el Chase Stadium, Miami">
+      <a class="play" href="https://www.youtube.com/watch?v=rdq_YmR-lQY&amp;t=685s" target="_blank" rel="noopener" aria-label="Ver la entrevista en YouTube"><img src="img/petrocelli.jpg" alt="Juan Cegarra entrevistado por Fernando Petrocelli en el Chase Stadium, Miami"></a>
       <figcaption class="cap">
         <span class="k tv"><span class="es">En los medios</span><span class="en">In the media</span></span>
         <span class="t anton"><span class="es">Entrevistado por Fernando Petrocelli en la previa de Italia vs. Venezuela</span><span class="en">Interviewed by Fernando Petrocelli before Italy vs. Venezuela</span></span>
         <span class="s">La Vinotinto TV · Chase Stadium, Miami · <span class="es">21 de marzo de 2024</span><span class="en">March 21, 2024</span></span>
+        <a class="btn btn-red btn-sm" href="https://www.youtube.com/watch?v=rdq_YmR-lQY&amp;t=685s" target="_blank" rel="noopener">▶ <span class="es">Ver la entrevista</span><span class="en">Watch the interview</span></a>
       </figcaption>
     </figure>
   </div>
@@ -390,7 +398,9 @@ footer .tv{color:#fff;font-size:1.1rem}
         <p><span class="es">La Vinotinto, Trujillanos Fútbol Club y los venezolanos en el exterior, con una mirada objetiva.</span><span class="en">La Vinotinto, Trujillanos Fútbol Club and Venezuelan players abroad, with an objective eye.</span></p></div>
       <div class="cov rv"><span class="num">03</span><div class="ico"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M10.2 3h3.6l1.3 5H8.9l1.3-5zm-1.8 7h7.2l1.1 4.3H7.3L8.4 10zm-1.6 6.3h10.4L18.5 19H21v2H3v-2h2.5l1.3-2.7z"/></svg></div>
         <h3 class="tv"><span class="es">Formación</span><span class="en">Youth development</span></h3>
-        <p><span class="es">“¿De quién es el sueño?”: consejos para niños, padres y entrenadores desde la experiencia de un exjugador.</span><span class="en">“Whose dream is it?”: advice for kids, parents and coaches from a former player's experience.</span></p></div>
+        <p><span class="es">“¿De quién es el sueño?”: consejos para niños, padres y entrenadores desde la experiencia de un exjugador.</span><span class="en">“Whose dream is it?”: advice for kids, parents and coaches from a former player's experience.</span></p>
+        <div class="book"><p><span class="es">📚 <strong>Autor de “Aprende fútbol coloreando”</strong>, libro para colorear que enseña a los niños la historia de los Mundiales.</span><span class="en">📚 <strong>Author of “Aprende fútbol coloreando”</strong>, a coloring book that teaches kids the history of the World Cups.</span></p>
+        <a class="btn btn-red btn-sm" href="https://www.amazon.com/dp/B0HT3SH7ZC" target="_blank" rel="noopener"><span class="es">Ver el libro en Amazon</span><span class="en">See the book on Amazon</span></a></div></div>
       <div class="cov rv"><span class="num">04</span><div class="ico"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 4h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm16 4h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-5a2 2 0 0 1-2-2v-1h6a3 3 0 0 0 3-3V8z"/></svg></div>
         <h3 class="tv"><span class="es">Conversa futbolística</span><span class="en">Soccer talk</span></h3>
         <p><span class="es">Conversaciones con invitados especiales: exjugadores, exentrenadores y formadores.</span><span class="en">Conversations with special guests: former players, former coaches and youth coaches.</span></p></div>
