@@ -194,6 +194,15 @@ a.plat:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35)
 .contact .who img{width:70px;height:auto}
 .contact .btn{width:100%;justify-content:center;color:#fff}
 
+
+.music{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;background:rgba(7,17,43,.92);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:8px 16px 8px 8px;cursor:pointer;font:800 italic 1rem 'Barlow Condensed';text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.music .disc{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--red2),var(--red));display:grid;place-items:center}
+.music .bars{display:flex;gap:2px;align-items:flex-end;height:16px}
+.music .bars i{width:3px;background:#fff;height:4px;border-radius:2px}
+.music.on .bars i{animation:eq .9s ease-in-out infinite}
+.music.on .bars i:nth-child(2){animation-delay:.2s}.music.on .bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:16px}}
+.music .off{display:none}.music:not(.on) .off{display:inline}.music:not(.on) .onl{display:none}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer .tv{color:#fff;font-size:1.1rem}
@@ -495,6 +504,13 @@ footer .tv{color:#fff;font-size:1.1rem}
   </div>
 </footer>
 
+
+<button class="music" id="music" type="button" aria-label="Música del canal">
+  <span class="disc"><span class="bars"><i></i><i></i><i></i></span></span>
+  <span class="onl"><span class="es">Nuestro tema</span><span class="en">Our theme</span></span>
+  <span class="off"><span class="es">▶ Escucha nuestro tema</span><span class="en">▶ Play our theme</span></span>
+</button>
+<audio id="tema" src="img/tema-dimelo-cegarra.mp3" loop preload="auto"></audio>
 <script>
 (function(){
   var root=document.documentElement, btns=document.querySelectorAll('.lang button');
@@ -507,6 +523,22 @@ footer .tv{color:#fff;font-size:1.1rem}
   var nav=(navigator.language||'es').toLowerCase();
   set(saved || (nav.indexOf('es')===0 ? 'es' : 'en'));
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+
+  // Música del canal: suena bajito y en bucle desde el primer toque del visitante
+  var a=document.getElementById('tema'), mb=document.getElementById('music'), muted=false;
+  try{muted=localStorage.getItem('dct-music')==='off'}catch(e){}
+  a.volume=0.15;
+  function ui(){mb.classList.toggle('on',!a.paused)}
+  function start(){ if(muted||!a.paused) return; var p=a.play(); if(p&&p.then){p.then(ui).catch(function(){})} }
+  start();
+  ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function h(e){ if(mb.contains(e.target)) return; start(); },{passive:true})});
+  mb.addEventListener('click',function(){
+    if(a.paused){muted=false;a.play().then(ui).catch(function(){});try{localStorage.setItem('dct-music','on')}catch(e){}}
+    else{a.pause();muted=true;ui();try{localStorage.setItem('dct-music','off')}catch(e){}}
+  });
+  a.addEventListener('play',ui);a.addEventListener('pause',ui);
+  var v=document.querySelector('.napo video'), wasOn=false;
+  if(v){v.addEventListener('play',function(){wasOn=!a.paused;a.pause()});v.addEventListener('pause',function(){if(wasOn&&!muted)a.play().catch(function(){})})}
   document.getElementById('yr').textContent=new Date().getFullYear();
   var els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
