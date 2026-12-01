@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dímelo Cegarra TV · Fútbol en español desde Central Florida</title>
+<meta name="description" content="Dímelo Cegarra TV: medio deportivo independiente en español con base en Central Florida. Análisis, conversa futbolística y fútbol formativo. Contacto de prensa: prensa@dimelocegarratv.com">
+<meta property="og:title" content="Dímelo Cegarra TV">
+<meta property="og:description" content="Cuando la pasión se convierte en análisis. Fútbol en español desde Central Florida.">
+<meta property="og:image" content="https://dimelocegarratv.com/logo.webp">
+<meta property="og:url" content="https://dimelocegarratv.com/">
+<meta name="theme-color" content="#07112b">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@1,700;1,800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: canal deportivo de TV en español, serio y cercano, la voz de Juan.
+IDEA: la pantalla de un canal deportivo: placas, franjas, ticker y credenciales de prensa.
+PICTURE: el logo flotando sobre luces de estadio (luego, las fotos de portada de Juan).
+COLOUR and TYPE: azul marino del logo, rojo, blanco; Anton para lo que golpea, Barlow Condensed para placas, Poppins para leer.
+LAYOUT: portada, nosotros con la entrevista, cobertura, formatos y redes, patrocinantes, prensa y contacto.
+*/
+:root{
+  --navy:#07112b; --navy2:#0c1a40; --navy3:#12245a;
+  --red:#e3192d; --red2:#ff3045; --blue:#3fa9ff; --white:#fff; --muted:#b9c3dd;
+  --line:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--navy);color:var(--white);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+html[data-lang="es"] .en{display:none!important}
+html[data-lang="en"] .es{display:none!important}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.tv{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.anton{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+
+header{position:sticky;top:0;z-index:50;background:rgba(7,17,43,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:52px;width:auto}
+.brand span{font-size:1.25rem;line-height:1}
+.brand span b{color:var(--red2)}
+nav.links{display:flex;gap:24px;font-size:.92rem;font-weight:500;color:var(--muted)}
+nav.links a:hover{color:#fff}
+.right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 .78rem 'Poppins';padding:9px 12px;cursor:pointer}
+.lang button.on{background:var(--white);color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Barlow Condensed';font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1.08rem;padding:12px 24px;border-radius:4px;transition:transform .2s,box-shadow .2s;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:linear-gradient(135deg,var(--red2),var(--red));box-shadow:0 8px 28px rgba(227,25,45,.35)}
+.btn-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25)}
+.btn-sm{font-size:.95rem;padding:9px 18px}
+
+.hero{position:relative;overflow:hidden;padding:70px 0 0;min-height:calc(100vh - 72px);display:flex;flex-direction:column}
+.bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.bg::before{content:"";position:absolute;inset:-20%;background:
+  radial-gradient(40% 50% at 20% 30%,rgba(63,169,255,.28),transparent 60%),
+  radial-gradient(35% 45% at 80% 60%,rgba(227,25,45,.30),transparent 60%),
+  radial-gradient(50% 60% at 50% 100%,rgba(18,36,90,.9),transparent 70%);
+  animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(3%,-2%) scale(1.06)}100%{transform:translate(-3%,2%) scale(1.02)}}
+.stripes{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.025) 60px 62px);animation:slide 18s linear infinite}
+@keyframes slide{to{background-position:400px 0}}
+.sweep{position:absolute;top:-30%;left:-40%;width:35%;height:160%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);transform:rotate(18deg);animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%{left:-40%}60%,100%{left:130%}}
+.streak{position:absolute;height:3px;border-radius:3px;filter:blur(.5px);opacity:.8;animation:streak 5s linear infinite}
+.streak.r{background:linear-gradient(90deg,transparent,var(--red2))}
+.streak.b{background:linear-gradient(90deg,transparent,var(--blue))}
+@keyframes streak{0%{transform:translateX(-120%)}100%{transform:translateX(220vw)}}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;flex:1}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:1rem;color:#fff;background:rgba(227,25,45,.18);border:1px solid rgba(255,48,69,.5);padding:6px 14px;border-radius:3px;margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red2);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,48,69,0)}0%{box-shadow:0 0 0 0 rgba(255,48,69,.7)}}
+h1{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:clamp(2.8rem,7vw,5.6rem);line-height:.95;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+h1 .hl{color:transparent;-webkit-text-stroke:2px #fff}
+h1 .red{color:var(--red2)}
+.slogan{margin:22px 0 10px;font-size:clamp(1.3rem,2.4vw,1.8rem);color:#fff}
+.slogan::after{content:"";display:block;width:90px;height:2px;margin-top:12px;background:linear-gradient(90deg,var(--red2),transparent)}
+.lead{color:var(--muted);max-width:560px;font-size:1.05rem;margin-bottom:30px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero-logo{position:relative;display:flex;justify-content:center}
+.hero-logo::before{content:"";position:absolute;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(63,169,255,.35),rgba(227,25,45,.15) 50%,transparent 70%);filter:blur(10px);animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{to{transform:scale(1.08);opacity:.75}}
+.hero-logo img{position:relative;width:100%;max-width:520px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.55));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.ticker{position:relative;z-index:3;margin-top:50px;display:flex;align-items:stretch;background:#fff;color:var(--navy);border-top:3px solid var(--red)}
+.ticker .tag{flex:none;background:var(--red);color:#fff;padding:12px 34px 12px 22px;font-size:1.15rem;display:flex;align-items:center;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.ticker .track{overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker .move{display:flex;gap:46px;white-space:nowrap;animation:tick 38s linear infinite;padding-left:30px}
+.ticker .move span{font-size:1.15rem;display:flex;align-items:center;gap:46px}
+.ticker .move span::after{content:"◆";color:var(--red);font-size:.7rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:100px 0;position:relative}
+.sec-head{margin-bottom:46px}
+.eyebrow{display:inline-block;color:var(--red2);font-size:1.05rem;margin-bottom:8px}
+h2{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1}
+h3{font-weight:inherit}
+.sec-head p{color:var(--muted);max-width:640px;margin-top:14px}
+.thin{display:block;width:120px;height:1px;background:rgba(255,255,255,.35);margin-top:16px;position:relative}
+.thin::after{content:"";position:absolute;left:0;top:4px;width:60px;height:1px;background:rgba(255,255,255,.2)}
+
+#nosotros{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%)}
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.card-id{position:relative;background:linear-gradient(160deg,var(--navy3),#081536);border:1px solid var(--line);border-radius:14px;padding:34px;overflow:hidden}
+.card-id::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--red),var(--red2) 40%,var(--blue))}
+.card-id .name{font-size:2.6rem;line-height:1}
+.card-id .role{color:var(--blue);margin-top:6px;font-size:1.2rem}
+.plate{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.plate .lbl{font-size:.78rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.plate .val{font-size:1.02rem;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-family:'Barlow Condensed';font-style:italic;font-weight:700;text-transform:uppercase;font-size:.98rem;padding:4px 12px;border:1px solid rgba(255,255,255,.22);border-radius:3px;background:rgba(255,255,255,.04)}
+.about-text p{color:#dbe2f3;margin-bottom:16px;font-size:1.05rem}
+.about-text p strong{color:#fff}
+.quote{margin-top:24px;padding:18px 22px;border-left:4px solid var(--red2);background:rgba(255,255,255,.04);font-size:1.5rem}
+.media{margin-top:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#081536}
+.media img{width:100%;height:100%;object-fit:cover}
+.media .cap{padding:30px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,#5c0f24,#2a0a18)}
+.media .cap .k{color:#ffb3bd;font-size:1rem}
+.media .cap .t{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.05;margin:8px 0 12px}
+.media .cap .s{color:#f1d6db;font-size:.95rem}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cov{position:relative;padding:28px 24px 30px;border-radius:12px;background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s}
+.cov:hover{transform:translateY(-6px);border-color:rgba(255,48,69,.6)}
+.cov .num{position:absolute;right:14px;top:4px;font-family:'Anton';font-size:4.4rem;color:rgba(255,255,255,.05)}
+.cov .ico{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red2),var(--red));margin-bottom:18px;font-size:1.4rem}
+.cov h3{font-size:1.55rem;line-height:1.05;margin-bottom:10px;min-height:2.1em}
+.cov p{color:var(--muted);font-size:.93rem}
+.cov .ico svg{width:28px;height:28px}
+.cov .ico.flag{background:#fff}.cov .ico.flag svg{width:36px;height:36px}
+
+#formatos{background:linear-gradient(180deg,var(--navy2),var(--navy))}
+.formats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.fmt{background:#fff;color:var(--navy);border-radius:10px;padding:56px 18px 22px;position:relative;overflow:hidden;min-height:200px;display:flex;flex-direction:column;justify-content:flex-start}
+.fmt::before{content:"";position:absolute;top:0;left:0;width:100%;height:6px;background:var(--red)}
+.fmt:nth-child(even)::before{background:var(--navy3)}
+.fmt .t{font-size:1.4rem;line-height:1.02;min-height:2.04em;display:flex;align-items:flex-end}
+.fmt .d{font-size:.85rem;color:#40507a;margin-top:8px}
+.fmt .badge{position:absolute;top:18px;left:18px;font-family:'Anton';font-size:1.05rem;color:var(--red)}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.vid{position:relative;min-height:150px;border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(150deg,var(--navy3),#5c0f24);border:1px solid var(--line);overflow:hidden;transition:transform .2s}
+.vid:hover{transform:translateY(-4px)}
+.vid::after{content:"▶";position:absolute;top:18px;right:20px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--red2);font-size:.95rem}
+.vid .t{font-size:1.6rem;line-height:1;padding-right:52px}
+.vid .d{color:var(--muted);font-size:.85rem;margin-top:6px}
+.plats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+.plat{display:flex;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+a.plat:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35)}
+.plat svg{width:28px;height:28px;flex:none}
+.plat .n{font-weight:600;font-size:.95rem;line-height:1.2}
+.plat .h{color:var(--muted);font-size:.82rem}
+
+
+#encontacto{background:linear-gradient(180deg,var(--navy2),var(--navy));padding-top:40px}
+.ecv{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:36px;background:linear-gradient(135deg,rgba(122,18,48,.55),rgba(7,17,43,.6))}
+.ecv p{color:#dbe2f3;margin:14px 0 22px}
+.guests{display:flex;flex-wrap:wrap;gap:10px}
+.guest{background:#fff;color:var(--navy);padding:10px 16px;border-radius:4px;font-size:1.15rem;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.napo{grid-column:1/-1;margin:6px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.napo video{display:block;width:100%;height:auto;aspect-ratio:692/390;background:#000}
+.napo figcaption{padding:12px 16px;background:var(--red);font-size:1.05rem}
+.guest.more{background:var(--red2);color:#fff}
+@media (max-width:820px){.ecv{grid-template-columns:1fr;padding:24px}}
+@media (max-width:480px){.eps{grid-template-columns:1fr!important}}
+#patrocinantes{background:var(--navy2)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.bc{display:flex;align-items:center;gap:20px;background:#fff;color:var(--navy);border-left:8px solid var(--red);border-radius:10px;padding:16px 20px;min-height:140px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.bc img{flex:none;width:110px;height:110px;object-fit:contain;border-radius:8px;background:#fff}
+.bc img.wide{width:170px;height:100px;object-fit:cover}
+.bc b{display:block;font-family:'Barlow Condensed';font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(1.35rem,2.4vw,1.7rem);line-height:1.05}
+.bc span{display:block;color:#40507a;font-size:.92rem;margin-top:6px}
+
+#prensa{overflow:hidden}
+#prensa .bg::before{opacity:.7}
+.press{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.offer{list-style:none;display:grid;gap:12px;margin-top:10px}
+.offer li{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;color:#e4e9f6}
+.offer li b{color:var(--red2);font-family:'Anton';font-weight:400;font-size:1.2rem;line-height:1.3}
+.contact{background:#fff;color:var(--navy);border-radius:14px;padding:34px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.contact::before{content:"";position:absolute;top:-1px;left:30px;right:30px;height:6px;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:0 0 6px 6px}
+.contact h3{font-size:2rem;line-height:1}
+.contact .sub{color:#4a5a84;margin:8px 0 22px;font-size:.95rem}
+.contact .lbl2{font-size:.78rem;color:#4a5a84;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.contact .mail{display:block;font-family:'Anton';font-size:clamp(1.05rem,2vw,1.45rem);color:var(--navy);overflow-wrap:anywhere;padding:14px;border:2px dashed #c7d0e6;border-radius:10px;text-align:center;margin-bottom:16px}
+.contact .mail:hover{border-color:var(--red);color:var(--red)}
+.contact .who{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid #e3e8f3;font-size:.92rem;color:#40507a}
+.contact .who img{width:70px;height:auto}
+.contact .btn{width:100%;justify-content:center;color:#fff}
+
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .tv{color:#fff;font-size:1.1rem}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+  .grid4,.formats,.plats{grid-template-columns:repeat(2,1fr)}
+  nav.links{display:none}
+}
+@media (max-width:820px){
+  .hero .wrap,.about,.press,.media,.cards{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+  .hero-logo{order:-1}
+  .hero-logo img{max-width:330px}
+  section{padding:70px 0}
+  .right .btn{display:none}
+  .vids{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .grid4,.formats,.plats{grid-template-columns:1fr}
+  .brand span{display:none}
+  .ticker .tag{font-size:1rem;padding:10px 26px 10px 14px}
+  .bc{gap:14px;padding:14px}
+  .bc img{width:80px;height:80px}.bc img.wide{width:120px;height:72px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Dímelo Cegarra TV">
+      <img src="logo.webp" alt="Logo Dímelo Cegarra TV" width="78" height="52">
+      <span class="tv">Dímelo Cegarra <b>TV</b></span>
+    </a>
+    <nav class="links">
+      <a href="#nosotros"><span class="es">Nosotros</span><span class="en">About</span></a>
+      <a href="#cobertura"><span class="es">Cobertura</span><span class="en">Coverage</span></a>
+      <a href="#formatos"><span class="es">Formatos</span><span class="en">Formats</span></a>
+      <a href="#patrocinantes"><span class="es">Patrocinantes</span><span class="en">Sponsors</span></a>
+      <a href="#prensa"><span class="es">Prensa</span><span class="en">Media</span></a>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set="es">ES</button>
+        <button type="button" data-set="en">EN</button>
+      </div>
+      <a class="btn btn-red btn-sm" href="#prensa"><span class="es">Contacto</span><span class="en">Contact</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" style="padding-bottom:0">
+  <div class="bg">
+    <div class="stripes"></div>
+    <div class="sweep"></div>
+    <div class="streak r" style="top:22%;width:260px"></div>
+    <div class="streak b" style="top:48%;width:340px;animation-delay:1.8s;animation-duration:6s"></div>
+    <div class="streak r" style="top:71%;width:200px;animation-delay:3.2s;animation-duration:4.4s"></div>
+    <div class="streak b" style="top:86%;width:280px;animation-delay:.9s;animation-duration:7s"></div>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="kicker tv"><span class="dot"></span>
+        <span class="es">Medio deportivo en español · Central Florida</span>
+        <span class="en">Spanish-language sports media · Central Florida</span>
+      </div>
+      <h1>
+        <span class="es">El fútbol,<br><span class="hl">contado</span> en <span class="red">español</span>.</span>
+        <span class="en">Soccer,<br><span class="hl">told</span> in <span class="red">Spanish</span>.</span>
+      </h1>
+      <p class="slogan tv">
+        <span class="es">“Cuando la pasión se convierte en análisis.”</span>
+        <span class="en">“When passion becomes analysis.”</span>
+      </p>
+      <p class="lead">
+        <span class="es">Análisis, conversa futbolística y fútbol formativo para los que sentimos la pasión por el fútbol, con la mirada de un exjugador y coach certificado.</span>
+        <span class="en">Analysis, soccer talk and youth soccer coverage for those of us who feel the passion for soccer, through the eyes of a former player and certified coach.</span>
+      </p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#prensa"><span class="es">Escríbenos</span><span class="en">Contact us</span> &rarr;</a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@DimeloCegarraTV" target="_blank" rel="noopener">▶ <span class="es">Ver en YouTube</span><span class="en">Watch on YouTube</span></a>
+      </div>
+    </div>
+    <div class="hero-logo">
+      <img src="logo.webp" alt="Dímelo Cegarra TV" width="480" height="318">
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="tag tv"><span class="es">En agenda</span><span class="en">On the agenda</span></div>
+    <div class="track">
+      <div class="move tv" aria-hidden="true">
+        <span>Real Madrid</span><span>Champions League</span><span>La Vinotinto</span><span>Liga FUTVE</span><span class="es">Formación</span><span class="en">Youth development</span><span class="es">Conversa futbolística</span><span class="en">Soccer talk</span>
+        <span>Real Madrid</span><span>Champions League</span><span>La Vinotinto</span><span>Liga FUTVE</span><span class="es">Formación</span><span class="en">Youth development</span><span class="es">Conversa futbolística</span><span class="en">Soccer talk</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="wrap">
+    <div class="about">
+      <div class="card-id rv">
+        <div class="name anton">Juan Cegarra</div>
+        <div class="role tv"><span class="es">Fundador y analista</span><span class="en">Founder &amp; analyst</span></div>
+        <div class="plate">
+          <div class="lbl"><span class="es">Perfil</span><span class="en">Profile</span></div>
+          <div class="val"><span class="es">Exjugador de fútbol • Coach certificado US Soccer</span><span class="en">Former soccer player • US Soccer certified coach</span></div>
+        </div>
+        <div class="plate">
+          <div class="lbl"><span class="es">Jugó en (Venezuela)</span><span class="en">Played for (Venezuela)</span></div>
+          <div class="chips"><span class="chip">Selección Trujillo</span><span class="chip">Fundela</span><span class="chip">Trujillanos FC</span><span class="chip">Inter de Valencia</span><span class="chip">Atlético Trujillo</span></div>
+        </div>
+        <div class="plate">
+          <div class="lbl"><span class="es">De / Base</span><span class="en">From / Based in</span></div>
+          <div class="val"><span class="es">Valera, Trujillo, Venezuela · Central Florida, USA</span><span class="en">Valera, Trujillo, Venezuela · Central Florida, USA</span></div>
+        </div>
+      </div>
+      <div class="about-text rv">
+        <div class="sec-head" style="margin-bottom:22px">
+          <span class="eyebrow tv"><span class="es">Quiénes somos</span><span class="en">Who we are</span></span>
+          <h2><span class="es">Del campo a la cabina</span><span class="en">From the pitch to the booth</span></h2>
+          <span class="thin"></span>
+        </div>
+        <p class="es">Soy <strong>Juan Cegarra</strong>, de Valera, estado Trujillo, Venezuela. Para los que sentimos la pasión por el fútbol, este es un espacio para analizar de manera objetiva lo que pasa dentro de la cancha: desde cómo se construye una jugada hasta el detalle de lo que sucedió en el partido.</p>
+        <p class="en">I'm <strong>Juan Cegarra</strong>, from Valera, Trujillo state, Venezuela. For those of us who feel the passion for soccer, this is a space to analyze objectively what happens on the pitch: from how a play is built to the details of what happened in the match.</p>
+        <p class="es"><strong>Dímelo Cegarra TV</strong> es un medio deportivo independiente en español con base en Central Florida. Le damos voz a jugadores, exjugadores, entrenadores y familias, con un enfoque especial en el <strong>fútbol formativo</strong>: valores, disciplina y el camino de los niños y jóvenes que sueñan con llegar a ser profesionales.</p>
+        <p class="en"><strong>Dímelo Cegarra TV</strong> is an independent Spanish-language soccer outlet based in Central Florida. We give a voice to players, former players, coaches and families, with a special focus on <strong>youth development</strong>: values, discipline and the path of young athletes who dream of becoming professionals.</p>
+        <div class="quote tv"><span class="es">Para los que sentimos la pasión por el fútbol.</span><span class="en">For those of us who feel the passion for soccer.</span></div>
+      </div>
+    </div>
+    <figure class="media rv">
+      <img src="img/petrocelli.jpg" alt="Juan Cegarra entrevistado por Fernando Petrocelli en el Chase Stadium, Miami">
+      <figcaption class="cap">
+        <span class="k tv"><span class="es">En los medios</span><span class="en">In the media</span></span>
+        <span class="t anton"><span class="es">Entrevistado por Fernando Petrocelli en la previa de Italia vs. Venezuela</span><span class="en">Interviewed by Fernando Petrocelli before Italy vs. Venezuela</span></span>
+        <span class="s">La Vinotinto TV · Chase Stadium, Miami · <span class="es">21 de marzo de 2024</span><span class="en">March 21, 2024</span></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section id="encontacto">
+  <div class="wrap">
+    <div class="ecv rv">
+      <div>
+        <span class="eyebrow tv"><span class="es">Colaboración</span><span class="en">Collaboration</span></span>
+        <h2>En Contacto Vinotinto</h2>
+        <span class="thin"></span>
+        <p><span class="es">Analista junto a Pedro Cruz en el programa de YouTube <strong>En Contacto Vinotinto</strong>: análisis prepartido y postpartido de la Vinotinto, y conversaciones con invitados especiales del fútbol venezolano.</span><span class="en">Analyst alongside Pedro Cruz on the YouTube show <strong>En Contacto Vinotinto</strong>: pre-match and post-match analysis of La Vinotinto, plus conversations with special guests from Venezuelan soccer.</span></p>
+        <a class="btn btn-red" href="https://www.youtube.com/channel/UC27dcj6j7Ojiwu_NyGeOxIA" target="_blank" rel="noopener" id="ecv-link">▶ <span class="es">Ver el programa</span><span class="en">Watch the show</span></a>
+      </div>
+      <div>
+        <div class="lbl tv" style="color:var(--muted);margin-bottom:12px"><span class="es">Algunos invitados</span><span class="en">Some of our guests</span></div>
+        <div class="guests tv">
+          <span class="guest">José Manuel Rey</span>
+          <span class="guest">Napoleón Centeno</span>
+          <span class="guest">Diony Guerra</span>
+          <span class="guest">Rodrigo Soto</span>
+          <span class="guest more"><span class="es">Y muchos más</span><span class="en">And many more</span></span>
+        </div>
+        <div class="eps" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px"><a class="vid" style="min-height:130px" href="https://www.youtube.com/live/SeIwCDy8q9Q" target="_blank" rel="noopener"><span class="t tv" style="font-size:1.3rem">EP. 06 · José Manuel Rey</span><span class="d"><span class="es">Uno de los mejores defensores centrales de la historia de Venezuela · Julio 2025</span><span class="en">One of Venezuela's all-time best center backs · July 2025</span></span></a><a class="vid" style="min-height:130px" href="https://www.youtube.com/live/5hobk4fHEYk" target="_blank" rel="noopener"><span class="t tv" style="font-size:1.3rem"><span class="es">EP. 07 · Diony Guerra</span><span class="en">EP. 07 · Diony Guerra</span></span><span class="d"><span class="es">Delantero de la Vinotinto en los 90 · Agosto 2025</span><span class="en">Vinotinto striker in the '90s · August 2025</span></span></a><a class="vid" style="min-height:130px" href="https://www.youtube.com/live/mFH4IImRmFI" target="_blank" rel="noopener"><span class="t tv" style="font-size:1.3rem"><span class="es">EP. 08 · El chamo de las camisetas</span><span class="en">EP. 08 · The jersey guy</span></span><span class="d"><span class="es">@FutGonzalez, coleccionista de camisetas de la Vinotinto · Agosto 2025</span><span class="en">@FutGonzalez, Vinotinto jersey collector · August 2025</span></span></a><a class="vid" style="min-height:130px" href="https://www.youtube.com/live/EIHu2NSMf8o" target="_blank" rel="noopener"><span class="t tv" style="font-size:1.3rem"><span class="es">Conversamos con la leyenda Rodrigo Soto</span><span class="en">Talking with legend Rodrigo Soto</span></span><span class="d"><span class="es">Trujillanos FC camino a primera · Noviembre 2025</span><span class="en">Trujillanos FC on the road to the top flight · November 2025</span></span></a></div>
+      </div>
+      <figure class="napo">
+        <video controls preload="none" playsinline poster="img/napo-centeno.jpg"><source src="img/napo-centeno.mp4" type="video/mp4"></video>
+        <figcaption class="tv"><span class="es">Fragmento · Conversa con Napoleón Centeno en En Contacto Vinotinto</span><span class="en">Clip · Talk with Napoleón Centeno on En Contacto Vinotinto</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="cobertura">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow tv"><span class="es">Qué cubrimos</span><span class="en">What we cover</span></span>
+      <h2><span class="es">Fútbol explicado, no gritado</span><span class="en">Soccer explained, not shouted</span></h2>
+      <span class="thin"></span>
+    </div>
+    <div class="grid4">
+      <div class="cov rv"><span class="num">01</span><div class="ico"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1zM7 20h10v2H7z"/></svg></div>
+        <h3 class="tv"><span class="es">Real Madrid y Champions</span><span class="en">Real Madrid &amp; Champions League</span></h3>
+        <p><span class="es">Previas, alineaciones y análisis de cada partido del Madrid, en La Liga y en Europa.</span><span class="en">Previews, lineups and analysis of every Real Madrid match, in La Liga and in Europe.</span></p></div>
+      <div class="cov rv"><span class="num">02</span><div class="ico flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="4.7" fill="#f7d11b"/><rect x="2" y="9.7" width="20" height="4.6" fill="#0b3fa8"/><rect x="2" y="14.3" width="20" height="4.7" fill="#d6142c"/><g fill="#fff"><circle cx="7.113598371913277" cy="13.16351539803219" r=".55"/><circle cx="8.016568895781315" cy="11.900292039316534" r=".55"/><circle cx="9.400000000000002" cy="10.962693304105358" r=".55"/><circle cx="11.097029476131963" cy="10.463807437348727" r=".55"/><circle cx="12.902970523868039" cy="10.463807437348727" r=".55"/><circle cx="14.600000000000001" cy="10.962693304105358" r=".55"/><circle cx="15.983431104218685" cy="11.900292039316534" r=".55"/><circle cx="16.886401628086723" cy="13.16351539803219" r=".55"/></g></svg></div>
+        <h3 class="tv"><span class="es">La Vinotinto y la Liga FUTVE</span><span class="en">La Vinotinto &amp; Liga FUTVE</span></h3>
+        <p><span class="es">La Vinotinto, Trujillanos Fútbol Club y los venezolanos en el exterior, con una mirada objetiva.</span><span class="en">La Vinotinto, Trujillanos Fútbol Club and Venezuelan players abroad, with an objective eye.</span></p></div>
+      <div class="cov rv"><span class="num">03</span><div class="ico"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M10.2 3h3.6l1.3 5H8.9l1.3-5zm-1.8 7h7.2l1.1 4.3H7.3L8.4 10zm-1.6 6.3h10.4L18.5 19H21v2H3v-2h2.5l1.3-2.7z"/></svg></div>
+        <h3 class="tv"><span class="es">Formación</span><span class="en">Youth development</span></h3>
+        <p><span class="es">“¿De quién es el sueño?”: consejos para niños, padres y entrenadores desde la experiencia de un exjugador.</span><span class="en">“Whose dream is it?”: advice for kids, parents and coaches from a former player's experience.</span></p></div>
+      <div class="cov rv"><span class="num">04</span><div class="ico"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 4h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm16 4h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-5a2 2 0 0 1-2-2v-1h6a3 3 0 0 0 3-3V8z"/></svg></div>
+        <h3 class="tv"><span class="es">Conversa futbolística</span><span class="en">Soccer talk</span></h3>
+        <p><span class="es">Conversaciones con invitados especiales: exjugadores, exentrenadores y formadores.</span><span class="en">Conversations with special guests: former players, former coaches and youth coaches.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="formatos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow tv"><span class="es">Contenido</span><span class="en">Content</span></span>
+      <h2><span class="es">Formatos</span><span class="en">Formats</span></h2>
+      <span class="thin"></span>
+      <p><span class="es">Contenido para YouTube y para redes en formato vertical, pensado para enganchar y para enseñar.</span><span class="en">Content for YouTube and vertical short-form for social media, built to engage and to teach.</span></p>
+    </div>
+    <div class="formats">
+      <div class="fmt rv"><span class="badge">01</span><div class="t tv"><span class="es">Análisis de jugadas</span><span class="en">Play analysis</span></div><div class="d"><span class="es">La jugada, el gol y por qué pasó.</span><span class="en">The play, the goal and why it happened.</span></div></div>
+      <div class="fmt rv"><span class="badge">02</span><div class="t tv"><span class="es">Dímelo con… invitado especial</span><span class="en">Dímelo con… special guest</span></div><div class="d"><span class="es">Invitados especiales: exjugadores, exentrenadores y formadores.</span><span class="en">Special guests: former players, former coaches and youth coaches.</span></div></div>
+      <div class="fmt rv"><span class="badge">03</span><div class="t tv">¿Sabías que...?</div><div class="d"><span class="es">Cápsulas cortas con la noticia del momento.</span><span class="en">Short capsules on the hottest news.</span></div></div>
+      <div class="fmt rv"><span class="badge">04</span><div class="t tv">¿De quién es el sueño?</div><div class="d"><span class="es">Serie formativa para atletas jóvenes y sus familias.</span><span class="en">Youth development series for young athletes and their families.</span></div></div>
+      <div class="fmt rv"><span class="badge">05</span><div class="t tv"><span class="es">En vivo</span><span class="en">Live shows</span></div><div class="d"><span class="es">Transmisiones en YouTube, Facebook, Instagram y TikTok.</span><span class="en">Streams on YouTube, Facebook, Instagram and TikTok.</span></div></div>
+    </div>
+
+    <div class="vids">
+      <a class="vid rv" href="https://www.youtube.com/@DimeloCegarraTV" target="_blank" rel="noopener"><span class="t tv"><span class="es">Análisis</span><span class="en">Analysis</span></span><span class="d"><span class="es">Lo último en YouTube</span><span class="en">Latest on YouTube</span></span></a>
+      <a class="vid rv" href="https://www.tiktok.com/@dimelocegarra" target="_blank" rel="noopener"><span class="t tv">Reels</span><span class="d"><span class="es">Lo más visto en TikTok</span><span class="en">Most watched on TikTok</span></span></a>
+      <a class="vid rv" href="https://www.instagram.com/dimecegarra" target="_blank" rel="noopener"><span class="t tv"><span class="es">TBT con Petrocelli</span><span class="en">TBT with Petrocelli</span></span><span class="d">Instagram</span></a>
+    </div>
+
+    <div class="plats">
+      <a class="plat rv" href="https://www.youtube.com/@DimeloCegarraTV" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#ff0033"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        <div><div class="n">YouTube</div><div class="h">@DimeloCegarraTV</div></div></a>
+      <a class="plat rv" href="https://www.instagram.com/cegarrajuan81" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ff4f9a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff4f9a"/></svg>
+        <div><div class="n">Instagram</div><div class="h">@cegarrajuan81</div></div></a>
+      <a class="plat rv" href="https://www.instagram.com/dimecegarra" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ff4f9a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff4f9a"/></svg>
+        <div><div class="n">Instagram</div><div class="h">@dimecegarra</div></div></a>
+      <a class="plat rv" href="https://www.tiktok.com/@dimelocegarra" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>
+        <div><div class="n">TikTok</div><div class="h">@dimelocegarra</div></div></a>
+      <a class="plat rv" href="https://www.facebook.com/1040831542662568" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#3b82f6"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
+        <div><div class="n">Facebook</div><div class="h">El fútbol es mi pasión</div></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="patrocinantes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow tv"><span class="es">Patrocinantes</span><span class="en">Sponsors</span></span>
+      <h2><span class="es">Gracias a quienes nos acompañan</span><span class="en">Thanks to those who support us</span></h2>
+      <span class="thin"></span>
+    </div>
+    <div class="cards">
+      <div class="bc rv"><img src="img/p/cegarra.jpg" alt="Logo de Cegarra Professional Services"><div><b>Cegarra Professional Services, LLC</b><span><span class="es">Gestión de proyectos · Handyman · Pintura interior y exterior</span><span class="en">Project management · Handyman · Interior &amp; exterior painting</span></span></div></div>
+      <div class="bc rv"><img class="wide" src="img/p/rosangela.jpg" alt="Logo de Rosángela Montero"><div><b>Rosángela Montero</b><span>Real Estate Agent</span></div></div>
+      <div class="bc rv"><img src="img/p/teimeca.jpg" alt="Logo de Teimeca"><div><b>Teimeca</b><span><span class="es">Drafting services en Florida · Planos profesionales · Gestión de permisos · Casas nuevas</span><span class="en">Drafting services in Florida · Professional plans · Permit management · New homes</span></span></div></div>
+      <div class="bc rv"><img class="wide" src="img/p/carlera.jpg" alt="Logo de Carlera Services"><div><b>La Carlera Services, LLC</b><span><span class="es">Limpieza para tu hogar</span><span class="en">Home cleaning</span></span></div></div>
+      <div class="bc rv"><img class="wide" style="background:#141418;object-fit:contain" src="img/p/ov.jpg" alt="Logo de OV Studio Design"><div><b>OV Studio Design</b><span><span class="es">Diseño gráfico</span><span class="en">Graphic design</span></span></div></div>
+      <div class="bc rv"><img class="wide" style="background:#000;object-fit:contain" src="img/p/akumtapa.jpg" alt="Logo de Akumtapa Orquesta"><div><b>Akumtapa Orquesta</b><span><span class="es">Orquesta de Junior Valero</span><span class="en">Junior Valero's orchestra</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="prensa">
+  <div class="bg"><div class="stripes"></div><div class="sweep" style="animation-delay:2s"></div></div>
+  <div class="wrap press">
+    <div class="rv">
+      <div class="sec-head" style="margin-bottom:24px">
+        <span class="eyebrow tv"><span class="es">Para organizadores, clubes y prensa</span><span class="en">For organizers, clubs &amp; press</span></span>
+        <h2><span class="es">Cubrimos tu evento</span><span class="en">We cover your event</span></h2>
+        <span class="thin"></span>
+        <p><span class="es">Llevamos tu torneo, partido o evento a la comunidad hispana de Central Florida y a la audiencia latina en redes.</span><span class="en">We bring your tournament, match or event to Central Florida's Hispanic community and to Spanish-speaking audiences online.</span></p>
+      </div>
+      <ul class="offer">
+        <li><b>01</b><span><span class="es">Cobertura en español antes, durante y después del evento.</span><span class="en">Spanish-language coverage before, during and after the event.</span></span></li>
+        <li><b>02</b><span><span class="es">Conversaciones con jugadores, entrenadores, organizadores y familias.</span><span class="en">Conversations with players, coaches, organizers and families.</span></span></li>
+        <li><b>03</b><span><span class="es">Resúmenes y reels verticales para Instagram, TikTok, Facebook y YouTube.</span><span class="en">Highlights and vertical reels for Instagram, TikTok, Facebook and YouTube.</span></span></li>
+        <li><b>04</b><span><span class="es">Análisis con la mirada de un exjugador y coach certificado por US Soccer.</span><span class="en">Analysis from a former player and US Soccer certified coach.</span></span></li>
+      </ul>
+    </div>
+    <div class="contact rv">
+      <h3 class="anton"><span class="es">Contacto</span><span class="en">Contact</span></h3>
+      <p class="sub"><span class="es">Acreditaciones, invitaciones, patrocinios y colaboraciones.</span><span class="en">Credentials, invitations, sponsorships and partnerships.</span></p>
+      <div class="lbl2">Juan Cegarra</div>
+      <a class="mail" href="mailto:juancegarra@dimelocegarratv.com">juancegarra@dimelocegarratv.com</a>
+      <div class="lbl2"><span class="es">Prensa y acreditaciones</span><span class="en">Press &amp; credentials</span></div>
+      <a class="mail" href="mailto:prensa@dimelocegarratv.com">prensa@dimelocegarratv.com</a>
+      <a class="btn btn-red" href="mailto:prensa@dimelocegarratv.com?subject=D%C3%ADmelo%20Cegarra%20TV%20-%20Prensa"><span class="es">Enviar correo</span><span class="en">Send an email</span> &rarr;</a>
+      <div class="who">
+        <img src="logo.webp" alt="" width="70" height="46">
+        <div><strong style="color:#07112b">Juan Cegarra</strong><br><span class="es">Fundador · Dímelo Cegarra TV</span><span class="en">Founder · Dímelo Cegarra TV</span><br>Central Florida, USA</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="tv">Dímelo Cegarra TV</div>
+    <div><span class="es">“Cuando la pasión se convierte en análisis.”</span><span class="en">“When passion becomes analysis.”</span></div>
+    <div>© <span id="yr">2026</span> Dímelo Cegarra TV · Central Florida</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.lang button');
+  function set(l){
+    root.setAttribute('data-lang',l); root.lang=l;
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.set===l)});
+    try{localStorage.setItem('dct-lang',l)}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem('dct-lang')}catch(e){}
+  var nav=(navigator.language||'es').toLowerCase();
+  set(saved || (nav.indexOf('es')===0 ? 'es' : 'en'));
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el,i){el.style.transitionDelay=(i%5)*80+'ms';io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
