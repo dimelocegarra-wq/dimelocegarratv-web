@@ -101,6 +101,33 @@ h1 .red{color:var(--red2)}
 .cov .book{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .cov .book p{margin:0 0 12px}
 @keyframes tick{to{transform:translateX(-50%)}}
+#galeria{background:linear-gradient(180deg,var(--navy),var(--navy2))}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.gcard{all:unset;cursor:pointer;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#0a173a;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.gcard:hover,.gcard:focus-visible{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.45);outline:2px solid var(--red)}
+.gc-img{position:relative;display:block;aspect-ratio:4/3;overflow:hidden}
+.gc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gcard:hover .gc-img img{transform:scale(1.05)}
+.gc-n{position:absolute;right:10px;bottom:10px;background:rgba(7,17,43,.85);color:#fff;font-size:.8rem;padding:4px 10px;border-radius:20px;border:1px solid var(--line)}
+.gc-cap{display:block;padding:16px 18px 18px;border-top:3px solid var(--red)}
+.gc-t{display:block;font-size:1.35rem;line-height:1.1}
+.gc-s{display:block;color:var(--muted);font-size:.9rem;margin-top:6px}
+.gspecial{grid-column:span 3;flex-direction:row;background:linear-gradient(135deg,#5c0f24,#1a0a24)}
+.gspecial .gc-img{flex:0 0 46%;aspect-ratio:auto;min-height:320px}
+.gspecial .gc-cap{border-top:none;border-left:3px solid var(--red);display:flex;flex-direction:column;justify-content:center;padding:28px 34px}
+.gspecial .gc-t{font-size:1.9rem}
+.gc-note{margin:16px 0 0;font-size:1.05rem;line-height:1.6;color:#f1d6db;font-style:italic}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,8,22,.94);display:flex;align-items:center;justify-content:center;padding:20px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1100px,92vw);text-align:center}
+.lb img{max-width:100%;max-height:78vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb figcaption{margin-top:14px;color:#fff;font-size:1rem}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:1px solid var(--line);color:#fff;width:52px;height:52px;border-radius:50%;font-size:2rem;line-height:1;cursor:pointer}
+.lb button:hover{background:var(--red)}
+.lb-x{top:18px;right:18px}.lb-p{left:18px;top:50%;transform:translateY(-50%)}.lb-n{right:18px;top:50%;transform:translateY(-50%)}
+@media (max-width:900px){.ggrid{grid-template-columns:repeat(2,1fr)}.gspecial{grid-column:span 2}}
+@media (max-width:600px){.ggrid{grid-template-columns:1fr}.gspecial{grid-column:span 1;flex-direction:column}.gspecial .gc-img{min-height:0;aspect-ratio:4/3}.gspecial .gc-cap{border-left:none;border-top:3px solid var(--red);padding:18px}.lb-p,.lb-n{top:auto;bottom:18px;transform:none}}
+
 
 section{padding:100px 0;position:relative}
 .sec-head{margin-bottom:46px}
@@ -247,6 +274,7 @@ footer .tv{color:#fff;font-size:1.1rem}
       <a href="#nosotros"><span class="es">Nosotros</span><span class="en">About</span></a>
       <a href="#cobertura"><span class="es">Cobertura</span><span class="en">Coverage</span></a>
       <a href="#formatos"><span class="es">Formatos</span><span class="en">Formats</span></a>
+      <a href="#galeria"><span class="es">Galería</span><span class="en">Gallery</span></a>
       <a href="#patrocinantes"><span class="es">Patrocinantes</span><span class="en">Sponsors</span></a>
       <a href="#prensa"><span class="es">Prensa</span><span class="en">Media</span></a>
     </nav>
@@ -450,6 +478,62 @@ footer .tv{color:#fff;font-size:1.1rem}
   </div>
 </section>
 
+<section id="galeria">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow tv"><span class="es">Galería</span><span class="en">Gallery</span></span>
+      <h2><span class="es">Mi fútbol en fotos</span><span class="en">My soccer in photos</span></h2>
+      <span class="thin"></span>
+      <p><span class="es">Para los que sentimos la pasión por el fútbol: partidos, estadios y personas que han marcado mi camino.</span><span class="en">For those of us who feel the passion for soccer: matches, stadiums and people who have shaped my path.</span></p>
+    </div>
+    <div class="ggrid">
+      <button class="gcard rv gspecial" data-album="orlando-futbol" type="button">
+        <span class="gc-img"><img src="img/galeria/orlando-futbol/t_01_giacomo.jpg" alt="Fútbol en Orlando" loading="lazy"><span class="gc-n">5 <span class="es">fotos</span><span class="en">photos</span></span></span>
+        <span class="gc-cap"><span class="gc-t tv"><span class="es">Fútbol en Orlando</span><span class="en">Weekend soccer in Orlando</span></span><span class="gc-s"><span class="es">Los fines de semana · Orlando</span><span class="en">Weekends · Orlando</span></span><p class="gc-note"><span class="es">Con <strong>Giacomo Di Giorgi</strong>, leyenda de la Vinotinto y mi hermano de fútbol. Compartimos camerino, y desde el primer día, cuando llegué solito a Barquisimeto, él me cobijó. Su familia es mi familia.</span><span class="en">With <strong>Giacomo Di Giorgi</strong>, a Vinotinto legend and my brother in soccer. We shared a locker room, and from day one, when I arrived alone in Barquisimeto, he took me in. His family is my family.</span></p></span>
+      </button>
+      <button class="gcard rv" data-album="inicios" type="button">
+        <span class="gc-img"><img src="img/galeria/inicios/t_01_recorte.jpg" alt="Mis inicios" loading="lazy"><span class="gc-n">1 <span class="es">foto</span><span class="en">photo</span></span></span>
+        <span class="gc-cap"><span class="gc-t tv"><span class="es">Mis inicios</span><span class="en">Where it started</span></span><span class="gc-s"><span class="es">Selección Infantil A · 1998</span><span class="en">Under-age state team · 1998</span></span></span>
+      </button>
+      <button class="gcard rv" data-album="clasico2015" type="button">
+        <span class="gc-img"><img src="img/galeria/clasico2015/t_01_mendieta.jpg" alt="El Clásico en Miami" loading="lazy"><span class="gc-n">2 <span class="es">fotos</span><span class="en">photos</span></span></span>
+        <span class="gc-cap"><span class="gc-t tv"><span class="es">El Clásico en Miami</span><span class="en">El Clásico in Miami</span></span><span class="gc-s"><span class="es">Margaret Pace Park · LaLiga y beIN Sports · 2015</span><span class="en">Margaret Pace Park · LaLiga & beIN Sports · 2015</span></span></span>
+      </button>
+      <button class="gcard rv" data-album="vinotinto" type="button">
+        <span class="gc-img"><img src="img/galeria/vinotinto/t_01_rondon.jpg" alt="La Vinotinto en Florida" loading="lazy"><span class="gc-n">6 <span class="es">fotos</span><span class="en">photos</span></span></span>
+        <span class="gc-cap"><span class="gc-t tv"><span class="es">La Vinotinto en Florida</span><span class="en">La Vinotinto in Florida</span></span><span class="gc-s"><span class="es">Fort Lauderdale 2016 · Tampa 2019</span><span class="en">Fort Lauderdale 2016 · Tampa 2019</span></span></span>
+      </button>
+      <button class="gcard rv" data-album="clasico2017" type="button">
+        <span class="gc-img"><img src="img/galeria/clasico2017/t_01_estadio.jpg" alt="El primer Clásico en EE. UU." loading="lazy"><span class="gc-n">6 <span class="es">fotos</span><span class="en">photos</span></span></span>
+        <span class="gc-cap"><span class="gc-t tv"><span class="es">El primer Clásico en EE. UU.</span><span class="en">The first Clásico in the US</span></span><span class="gc-s"><span class="es">Real Madrid vs. Barcelona · Hard Rock Stadium · 2017</span><span class="en">Real Madrid vs. Barcelona · Hard Rock Stadium · 2017</span></span></span>
+      </button>
+      <button class="gcard rv" data-album="rm-orlando" type="button">
+        <span class="gc-img"><img src="img/galeria/rm-orlando/t_01_robertocarlos.jpg" alt="El Real Madrid en Orlando" loading="lazy"><span class="gc-n">6 <span class="es">fotos</span><span class="en">photos</span></span></span>
+        <span class="gc-cap"><span class="gc-t tv"><span class="es">El Real Madrid en Orlando</span><span class="en">Real Madrid in Orlando</span></span><span class="gc-s"><span class="es">Llegada al hotel y Real Madrid vs. Juventus · 2023</span><span class="en">Hotel arrival and Real Madrid vs. Juventus · 2023</span></span></span>
+      </button>
+      <button class="gcard rv" data-album="vzla-italia" type="button">
+        <span class="gc-img"><img src="img/galeria/vzla-italia/t_01_petrocelli.jpg" alt="Italia vs. Venezuela" loading="lazy"><span class="gc-n">5 <span class="es">fotos</span><span class="en">photos</span></span></span>
+        <span class="gc-cap"><span class="gc-t tv"><span class="es">Italia vs. Venezuela</span><span class="en">Italy vs. Venezuela</span></span><span class="gc-s"><span class="es">Chase Stadium · Fort Lauderdale · 2024</span><span class="en">Chase Stadium · Fort Lauderdale · 2024</span></span></span>
+      </button>
+      <button class="gcard rv" data-album="fluminense" type="button">
+        <span class="gc-img"><img src="img/galeria/fluminense/t_01_festejo.jpg" alt="Mundial de Clubes" loading="lazy"><span class="gc-n">5 <span class="es">fotos</span><span class="en">photos</span></span></span>
+        <span class="gc-cap"><span class="gc-t tv"><span class="es">Mundial de Clubes</span><span class="en">FIFA Club World Cup</span></span><span class="gc-s"><span class="es">Fluminense vs. Al Hilal · Cuartos de final · Orlando 2025</span><span class="en">Fluminense vs. Al Hilal · Quarter-final · Orlando 2025</span></span></span>
+      </button>
+      <button class="gcard rv" data-album="fifa2026" type="button">
+        <span class="gc-img"><img src="img/galeria/fifa2026/t_01_denilson.jpg" alt="Fecha FIFA en Orlando" loading="lazy"><span class="gc-n">6 <span class="es">fotos</span><span class="en">photos</span></span></span>
+        <span class="gc-cap"><span class="gc-t tv"><span class="es">Fecha FIFA en Orlando</span><span class="en">FIFA window in Orlando</span></span><span class="gc-s"><span class="es">Colombia–Croacia y Brasil–Croacia · 2026</span><span class="en">Colombia–Croatia & Brazil–Croatia · 2026</span></span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" type="button" aria-label="Cerrar">&times;</button>
+  <button class="lb-p" type="button" aria-label="Anterior">&#8249;</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-n" type="button" aria-label="Siguiente">&#8250;</button>
+</div>
+
 <section id="patrocinantes">
   <div class="wrap">
     <div class="sec-head rv">
@@ -549,6 +633,23 @@ footer .tv{color:#fff;font-size:1.1rem}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
     els.forEach(function(el,i){el.style.transitionDelay=(i%5)*80+'ms';io.observe(el)});
   } else els.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+<script>
+(function(){
+  var G={"orlando-futbol": [{"s": "img/galeria/orlando-futbol/01_giacomo.jpg", "es": "Con Giacomo Di Giorgi, mi hermano de fútbol", "en": "With Giacomo Di Giorgi, my brother in soccer"}, {"s": "img/galeria/orlando-futbol/02_trofeos.jpg", "es": "Fútbol de fin de semana en Orlando", "en": "Weekend soccer in Orlando"}, {"s": "img/galeria/orlando-futbol/03_inter.jpg", "es": "Fútbol de fin de semana en Orlando", "en": "Weekend soccer in Orlando"}, {"s": "img/galeria/orlando-futbol/04_equipo.jpg", "es": "Fútbol de fin de semana en Orlando", "en": "Weekend soccer in Orlando"}, {"s": "img/galeria/orlando-futbol/05_amigos.jpg", "es": "Fútbol de fin de semana en Orlando", "en": "Weekend soccer in Orlando"}], "inicios": [{"s": "img/galeria/inicios/01_recorte.jpg", "es": "Recorte de prensa: mi gol antes de los 24 segundos", "en": "Press clipping: my goal inside 24 seconds"}], "clasico2015": [{"s": "img/galeria/clasico2015/01_mendieta.jpg", "es": "Gaizka Mendieta en la transmisión de beIN Sports", "en": "Gaizka Mendieta on the beIN Sports broadcast"}, {"s": "img/galeria/clasico2015/02_villa.jpg", "es": "Con David Villa", "en": "With David Villa"}], "vinotinto": [{"s": "img/galeria/vinotinto/01_rondon.jpg", "es": "Con Salomón Rondón · Fort Lauderdale 2016", "en": "With Salomón Rondón · Fort Lauderdale 2016"}, {"s": "img/galeria/vinotinto/02_machis.jpg", "es": "Con Darwin Machís · Fort Lauderdale 2016", "en": "With Darwin Machís · Fort Lauderdale 2016"}, {"s": "img/galeria/vinotinto/03_raymond.jpg", "es": "Colombia vs. Venezuela · Raymond James Stadium, Tampa 2019", "en": "Colombia vs. Venezuela · Raymond James Stadium, Tampa 2019"}, {"s": "img/galeria/vinotinto/04_tampa_a.jpg", "es": "Entrenamiento de la Vinotinto · Tampa 2019", "en": "Vinotinto training · Tampa 2019"}, {"s": "img/galeria/vinotinto/05_tampa_b.jpg", "es": "Entrenamiento de la Vinotinto · Tampa 2019", "en": "Vinotinto training · Tampa 2019"}, {"s": "img/galeria/vinotinto/06_grupo.jpg", "es": "La pasión pasando de padre a hijo · Tampa 2019", "en": "Passing the passion on · Tampa 2019"}], "clasico2017": [{"s": "img/galeria/clasico2017/01_estadio.jpg", "es": "Calentamiento del Real Madrid · Hard Rock Stadium", "en": "Real Madrid warm-up · Hard Rock Stadium"}, {"s": "img/galeria/clasico2017/02_photocall.jpg", "es": "El Clásico Miami 2017", "en": "El Clásico Miami 2017"}, {"s": "img/galeria/clasico2017/03_trofeos.jpg", "es": "Los trofeos del Real Madrid", "en": "Real Madrid trophies"}, {"s": "img/galeria/clasico2017/04_casa.jpg", "es": "Casa Clásico de LaLiga", "en": "LaLiga Casa Clásico"}, {"s": "img/galeria/clasico2017/05_marcelo.jpg", "es": "Marcelo saluda a la afición", "en": "Marcelo greets the fans"}, {"s": "img/galeria/clasico2017/06_calentamiento.jpg", "es": "Calentamiento antes del Clásico", "en": "Warm-up before the Clásico"}], "rm-orlando": [{"s": "img/galeria/rm-orlando/01_robertocarlos.jpg", "es": "Con Roberto Carlos · Orlando 2023", "en": "With Roberto Carlos · Orlando 2023"}, {"s": "img/galeria/rm-orlando/02_bus.jpg", "es": "Llega el autobús del Real Madrid", "en": "The Real Madrid bus arrives"}, {"s": "img/galeria/rm-orlando/03_ancelotti.jpg", "es": "Carlo Ancelotti en la llegada del equipo", "en": "Carlo Ancelotti as the team arrives"}, {"s": "img/galeria/rm-orlando/04_vinicius.jpg", "es": "Vinícius Jr. · Camping World Stadium", "en": "Vinícius Jr. · Camping World Stadium"}, {"s": "img/galeria/rm-orlando/05_estadio.jpg", "es": "En el Camping World Stadium", "en": "At Camping World Stadium"}, {"s": "img/galeria/rm-orlando/06_partido.jpg", "es": "Real Madrid vs. Juventus", "en": "Real Madrid vs. Juventus"}], "vzla-italia": [{"s": "img/galeria/vzla-italia/01_petrocelli.jpg", "es": "Entrevistado por Fernando Petrocelli · La Vinotinto TV", "en": "Interviewed by Fernando Petrocelli · La Vinotinto TV"}, {"s": "img/galeria/vzla-italia/02_selfie.jpg", "es": "En el Chase Stadium", "en": "At Chase Stadium"}, {"s": "img/galeria/vzla-italia/03_himnos.jpg", "es": "Los himnos", "en": "The anthems"}, {"s": "img/galeria/vzla-italia/04_once.jpg", "es": "El once de la Vinotinto", "en": "The Vinotinto lineup"}, {"s": "img/galeria/vzla-italia/05_calentamiento.jpg", "es": "Calentamiento", "en": "Warm-up"}], "fluminense": [{"s": "img/galeria/fluminense/01_festejo.jpg", "es": "Fluminense celebra el pase a semifinales", "en": "Fluminense celebrates reaching the semis"}, {"s": "img/galeria/fluminense/02_cano.jpg", "es": "Germán Cano celebra con la afición", "en": "Germán Cano celebrates with the fans"}, {"s": "img/galeria/fluminense/03_baile.jpg", "es": "La fiesta del Fluminense", "en": "Fluminense party"}, {"s": "img/galeria/fluminense/04_semis.jpg", "es": "\"Semi-finals await\"", "en": "\"Semi-finals await\""}, {"s": "img/galeria/fluminense/05_calentamiento.jpg", "es": "Calentamiento", "en": "Warm-up"}], "fifa2026": [{"s": "img/galeria/fifa2026/01_denilson.jpg", "es": "Con Denilson · Orlando 2026", "en": "With Denilson · Orlando 2026"}, {"s": "img/galeria/fifa2026/02_selfie.jpg", "es": "Brasil vs. Croacia · Camping World Stadium", "en": "Brazil vs. Croatia · Camping World Stadium"}, {"s": "img/galeria/fifa2026/03_brasil.jpg", "es": "El once de Brasil", "en": "Brazil lineup"}, {"s": "img/galeria/fifa2026/04_croacia.jpg", "es": "El once de Croacia", "en": "Croatia lineup"}, {"s": "img/galeria/fifa2026/05_colombia.jpg", "es": "El once de Colombia", "en": "Colombia lineup"}, {"s": "img/galeria/fifa2026/06_vinicius.jpg", "es": "Vinícius Jr. en el calentamiento", "en": "Vinícius Jr. warming up"}]}, lb=document.getElementById('lb'), im=document.getElementById('lb-img'), cap=document.getElementById('lb-cap'), cur=[], i=0, last=null;
+  function lang(){return document.documentElement.getAttribute('data-lang')==='en'?'en':'es'}
+  function show(){var p=cur[i];im.src=p.s;im.alt=p[lang()];cap.textContent=p[lang()]+'  ·  '+(i+1)+' / '+cur.length;lb.querySelector('.lb-p').style.visibility=lb.querySelector('.lb-n').style.visibility=cur.length>1?'visible':'hidden'}
+  function open(a){cur=G[a]||[];if(!cur.length)return;i=0;show();lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.lb-x').focus()}
+  function close(){lb.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+  document.querySelectorAll('.gcard').forEach(function(b){b.addEventListener('click',function(){last=b;open(b.getAttribute('data-album'))})});
+  lb.querySelector('.lb-x').addEventListener('click',close);
+  lb.querySelector('.lb-p').addEventListener('click',function(){i=(i-1+cur.length)%cur.length;show()});
+  lb.querySelector('.lb-n').addEventListener('click',function(){i=(i+1)%cur.length;show()});
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')lb.querySelector('.lb-n').click();if(e.key==='ArrowLeft')lb.querySelector('.lb-p').click()});
+  var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)(d<0?lb.querySelector('.lb-n'):lb.querySelector('.lb-p')).click()});
 })();
 </script>
 </body>
