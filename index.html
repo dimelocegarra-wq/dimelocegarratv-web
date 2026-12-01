@@ -195,14 +195,10 @@ a.plat:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35)
 .contact .btn{width:100%;justify-content:center;color:#fff}
 
 
-.music{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;background:rgba(7,17,43,.92);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:8px 16px 8px 8px;cursor:pointer;font:800 italic 1rem 'Barlow Condensed';text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.music .disc{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--red2),var(--red));display:grid;place-items:center}
-.music .bars{display:flex;gap:2px;align-items:flex-end;height:16px}
-.music .bars i{width:3px;background:#fff;height:4px;border-radius:2px}
-.music.on .bars i{animation:eq .9s ease-in-out infinite}
-.music.on .bars i:nth-child(2){animation-delay:.2s}.music.on .bars i:nth-child(3){animation-delay:.4s}
-@keyframes eq{50%{height:16px}}
-.music .off{display:none}.music:not(.on) .off{display:inline}.music:not(.on) .onl{display:none}
+.music{position:fixed;right:16px;bottom:16px;z-index:60;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(7,17,43,.75);border:1px solid rgba(255,255,255,.25);cursor:pointer;opacity:.75;transition:opacity .2s}
+.music:hover{opacity:1}
+.music svg{width:20px;height:20px}
+.music .x{display:none}.music:not(.on) .x{display:inline}.music:not(.on) .w{display:none}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer .tv{color:#fff;font-size:1.1rem}
@@ -505,10 +501,8 @@ footer .tv{color:#fff;font-size:1.1rem}
 </footer>
 
 
-<button class="music" id="music" type="button" aria-label="Música del canal">
-  <span class="disc"><span class="bars"><i></i><i></i><i></i></span></span>
-  <span class="onl"><span class="es">Nuestro tema</span><span class="en">Our theme</span></span>
-  <span class="off"><span class="es">▶ Escucha nuestro tema</span><span class="en">▶ Play our theme</span></span>
+<button class="music" id="music" type="button" aria-label="Silenciar o activar la música" title="Música">
+  <svg class="spk" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
 </button>
 <audio id="tema" src="img/tema-dimelo-cegarra.mp3" loop preload="auto"></audio>
 <script>
@@ -527,7 +521,7 @@ footer .tv{color:#fff;font-size:1.1rem}
   // Música del canal: suena bajito y en bucle desde el primer toque del visitante
   var a=document.getElementById('tema'), mb=document.getElementById('music'), muted=false;
   try{muted=localStorage.getItem('dct-music')==='off'}catch(e){}
-  a.volume=0.15;
+  a.volume=0.10;
   function ui(){mb.classList.toggle('on',!a.paused)}
   function start(){ if(muted||!a.paused) return; var p=a.play(); if(p&&p.then){p.then(ui).catch(function(){})} }
   start();
