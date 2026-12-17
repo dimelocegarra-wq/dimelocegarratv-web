@@ -260,6 +260,22 @@ footer .tv{color:#fff;font-size:1.1rem}
   .bc img{width:80px;height:80px}.bc img.wide{width:120px;height:72px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* Coberturas */
+#coberturas{background:linear-gradient(180deg,var(--navy),var(--navy2));padding:80px 0}
+.covgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:28px}
+.cov{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#0a173a;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.cov:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.cov-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.cov-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cov-badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.cov-badge.soon{background:#ffc428;color:var(--navy)}
+.cov-b{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cov-k{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.cov-t{font-family:'Anton',sans-serif;font-size:1.45rem;line-height:1.15;letter-spacing:.01em}
+.cov-m{font-size:.85rem;color:var(--muted)}
+.cov-p{font-size:.92rem;color:#dfe5f3;margin-top:4px}
+.cov-a{margin-top:auto;padding-top:12px;color:var(--red2);font-weight:700;text-decoration:none;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -276,6 +292,7 @@ footer .tv{color:#fff;font-size:1.1rem}
       <a href="#cobertura"><span class="es">Cobertura</span><span class="en">Coverage</span></a>
       <a href="#formatos"><span class="es">Formatos</span><span class="en">Formats</span></a>
       <a href="#patrocinantes"><span class="es">Patrocinantes</span><span class="en">Sponsors</span></a>
+      <a href="#coberturas"><span class="es">Coberturas</span><span class="en">Portfolio</span></a>
       <a href="#prensa"><span class="es">Prensa</span><span class="en">Media</span></a>
     </nav>
     <div class="right">
@@ -550,6 +567,38 @@ footer .tv{color:#fff;font-size:1.1rem}
       <div class="bc rv"><img class="wide" src="img/p/carlera.jpg" alt="Logo de Carlera Services"><div><b>Carlera Services</b><span><span class="es">Limpieza para tu hogar</span><span class="en">Home cleaning</span></span></div></div>
       <div class="bc rv"><img class="wide" style="background:#141418;object-fit:contain" src="img/p/ov.jpg" alt="Logo de OV Studio Design"><div><b>OV Studio Design</b><span><span class="es">Diseño gráfico</span><span class="en">Graphic design</span></span></div></div>
       <div class="bc rv"><img class="wide" style="background:#000;object-fit:contain" src="img/p/akumtapa.jpg" alt="Logo de Akumtapa Orquesta"><div><b>Akumtapa Orquesta</b><span><span class="es">Orquesta de Junior Valero</span><span class="en">Junior Valero's orchestra</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="coberturas">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow tv"><span class="es">Portafolio</span><span class="en">Portfolio</span></span>
+      <h2><span class="es">Coberturas y medios</span><span class="en">Coverage &amp; media</span></h2>
+      <span class="thin"></span>
+      <p><span class="es">Eventos que hemos cubierto y espacios donde hemos participado. Cada cobertura suma a la comunidad del fútbol hispano en Central Florida.</span><span class="en">Events we have covered and media we have taken part in. Every coverage adds to the Hispanic soccer community in Central Florida.</span></p>
+    </div>
+    <div class="covgrid">
+      <article class="cov rv">
+        <div class="cov-img"><img src="img/ywc-la-revancha.jpg" alt="La Revancha - Youth World Challenge 2027" loading="lazy"><span class="cov-badge soon"><span class="es">Acreditados · Próximamente</span><span class="en">Credentialed · Coming soon</span></span></div>
+        <div class="cov-b">
+          <span class="cov-k"><span class="es">Cobertura de prensa</span><span class="en">Press coverage</span></span>
+          <h3 class="cov-t">La Revancha · Youth World Challenge 2027</h3>
+          <span class="cov-m"><span class="es">26 y 27 de diciembre de 2026 · Inter Arena, Orlando, FL</span><span class="en">December 26–27, 2026 · Inter Arena, Orlando, FL</span></span>
+          <p class="cov-p"><span class="es">Último tryout del año de la Selección de Venezuela rumbo al Youth World Challenge 2027, para niños y niñas Sub-10, Sub-12 y Sub-14. Dímelo Cegarra TV estará acreditado como prensa: entrevistas, resúmenes y reels.</span><span class="en">The last tryout of the year for Venezuela's team heading to the Youth World Challenge 2027, for boys and girls U10, U12 and U14. Dímelo Cegarra TV will be there as accredited press: interviews, highlights and reels.</span></p>
+          <a class="cov-a" href="https://www.instagram.com/ywc.venezuela/" target="_blank" rel="noopener">@ywc.venezuela &rarr;</a>
+        </div>
+      </article>
+      <article class="cov rv">
+        <div class="cov-img"><img src="img/petrocelli.jpg" alt="Previa Venezuela vs. Italia en La Vinotinto TV" loading="lazy"><span class="cov-badge"><span class="es">Participación en medios</span><span class="en">Media appearance</span></span></div>
+        <div class="cov-b">
+          <span class="cov-k">La Vinotinto TV</span>
+          <h3 class="cov-t"><span class="es">Previa Venezuela vs. Italia</span><span class="en">Venezuela vs. Italy pre-game</span></h3>
+          <span class="cov-m"><span class="es">Sur de Florida · Amistoso internacional</span><span class="en">South Florida · International friendly</span></span>
+          <p class="cov-p"><span class="es">Entrevistado por Fernando Petrocelli en la previa de La Vinotinto TV (hoy La Vinotinto Media), a las afueras del estadio.</span><span class="en">Interviewed by Fernando Petrocelli on La Vinotinto TV's pre-game show (now La Vinotinto Media), outside the stadium.</span></p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
