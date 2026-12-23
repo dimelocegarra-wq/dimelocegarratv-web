@@ -24,7 +24,7 @@ Clonar: `git clone https://github.com/dimelocegarra-wq/dimelocegarratv-web.git`
 | `cierre/Despedida_Original_Horizontal_16x9.mp4` | La despedida original horizontal | Videos de YouTube/Facebook horizontales |
 | `musica/Cancion_Dimelo_Cegarra_TV.mp3` | La canción del canal (la de sus hijos) | Única música de identidad |
 | `logos/Logo_Dimelo_Cegarra_TV.png` | Logo limpio, transparente | Siempre limpio: sin gorrito ni adornos |
-| `intros/Intro_YouTube_Aprobado_16x9.mp4` | **Intro OFICIAL corregido y aprobado (30 s)** | Inicio de videos de YouTube y Facebook horizontales |
+| `intros/Intro_YouTube_Aprobado_16x9.mp4` | **Intro OFICIAL aprobado, SIN la marca "AI" de la esquina (30 s)** | Inicio de videos de YouTube y Facebook horizontales |
 | `intros/Intro_Programa_Carlitos_16x9.mp4` | Intro original largo de Carlitos (55 s) | Solo si Juan lo pide |
 | `intros/Intro_Serie_De_Quien_Es_El_Sueno_9x16.mp4` | Intro de la serie formativa | Capítulos de "¿De quién es el sueño?" |
 | `fuentes/` | Anton y Poppins | Ver tipografía |
