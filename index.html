@@ -717,5 +717,64 @@ footer .tv{color:#fff;font-size:1.1rem}
   lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)(d<0?lb.querySelector('.lb-n'):lb.querySelector('.lb-p')).click()});
 })();
 </script>
+<!-- Saludo de fin de año: se muestra del 24 dic 2026 al 6 ene 2027 (Reyes) (hora de Florida), una vez por visita -->
+<div id="fy" hidden aria-label="Feliz Navidad y próspero Año Nuevo 2027" role="dialog">
+  <canvas id="fy-c"></canvas>
+  <div class="fy-in">
+    <img src="logo.webp" alt="Dímelo Cegarra TV" class="fy-logo">
+    <p class="fy-k">Dímelo Cegarra TV te desea</p>
+    <h2 class="fy-t">¡Feliz Navidad<br>y próspero <span>2027</span>!</h2>
+    <p class="fy-en">Merry Christmas &amp; Happy New Year</p>
+    <p class="fy-s">Para los que sentimos la pasión por el fútbol</p>
+    <button type="button" id="fy-go">Entrar a la página &rarr;</button>
+  </div>
+</div>
+<style>
+#fy{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 35%,#1a1440 0%,#070a1a 70%);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;transition:opacity .7s ease}
+#fy[hidden]{display:none}
+#fy.out{opacity:0;pointer-events:none}
+#fy-c{position:absolute;inset:0;width:100%;height:100%}
+.fy-in{position:relative;padding:24px;max-width:640px;animation:fyup 1s ease both}
+.fy-logo{width:min(150px,38vw);height:auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
+.fy-k{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(14px,3.6vw,18px);color:#d6c27a;margin:18px 0 6px}
+.fy-t{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(40px,10vw,76px);line-height:1.02;margin:0;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 30px rgba(214,194,122,.35)}
+.fy-t span{color:#e63946}
+.fy-en{font-family:'Poppins',sans-serif;font-size:clamp(13px,3.4vw,16px);opacity:.8;margin:12px 0 4px}
+.fy-s{font-family:'Poppins',sans-serif;font-style:italic;font-size:clamp(13px,3.4vw,16px);opacity:.75;margin:0 0 22px}
+#fy-go{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#e63946;border:0;border-radius:999px;padding:12px 28px;cursor:pointer;box-shadow:0 8px 24px rgba(230,57,70,.45)}
+#fy-go:hover{filter:brightness(1.1)}
+@keyframes fyup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fy-in{animation:none}}
+</style>
+<script>
+(function(){
+  var now=new Date(), start=new Date('2026-12-24T00:00:00-05:00'), end=new Date('2027-01-07T00:00:00-05:00');
+  if(location.search.indexOf('saludo')>-1){start=new Date(0);end=new Date(8e15);}
+  if(now<start||now>=end)return;
+  try{if(sessionStorage.getItem('fy2027')&&location.search.indexOf('saludo')<0)return;sessionStorage.setItem('fy2027','1');}catch(e){}
+  var box=document.getElementById('fy'); if(!box)return; box.hidden=false;
+  document.documentElement.style.overflow='hidden';
+  var c=document.getElementById('fy-c'),x=c.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,2),P=[],run=true,t0=performance.now();
+  var cols=['#e63946','#d6c27a','#ffffff','#7b5cff','#2ec4b6','#ffb703'];
+  function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+  size(); window.addEventListener('resize',size);
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function burst(){var cx=W*(.15+Math.random()*.7),cy=H*(.12+Math.random()*.4),col=cols[Math.random()*cols.length|0],n=70;
+    for(var i=0;i<n;i++){var a=Math.PI*2*i/n,s=1.5+Math.random()*3.2;P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:col});}}
+  var last=0;
+  function frame(t){if(!run)return;
+    x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+    if(t-last>650){burst();last=t;if(Math.random()<.4)burst();}
+    for(var i=P.length-1;i>=0;i--){var p=P[i];p.vy+=.04;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.l-=.012;
+      if(p.l<=0){P.splice(i,1);continue;}x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2,0,6.283);x.fill();}
+    x.globalAlpha=1;requestAnimationFrame(frame);}
+  if(!still)requestAnimationFrame(frame);
+  function close(){if(!run)return;run=false;box.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){box.hidden=true;},700);}
+  document.getElementById('fy-go').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  setTimeout(close,9000);
+})();
+</script>
+
 </body>
 </html>
