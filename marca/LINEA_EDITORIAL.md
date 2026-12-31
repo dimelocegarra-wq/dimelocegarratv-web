@@ -42,7 +42,7 @@ Clonar: `git clone https://github.com/dimelocegarra-wq/dimelocegarratv-web.git`
 - **Gráfica de TV:** estilo ESPN, beIN Sports o TNT. Nada de lámina de PowerPoint. Textos grandes con sombra y borde, y fondos en movimiento (nunca azul quieto).
 - **9:16:** todo centrado, para que se vea bien en el recuadro del perfil y completo al abrirlo. Respetar los márgenes de TikTok, IG, YT y FB. Nada le tapa ni le corta la cara a Juan.
 - **Portada:** el primer cuadro nunca puede ser azul vacío ni blanco. Usa `videoCoverMilliseconds` de 1000 a 2000.
-- **Flyers e imágenes:** se convierten en video de 15 a 20 s. La imagen completa y quieta 4 s, luego un zoom suave. Usa el script.
+- **Flyers e imágenes (regla nueva, 30 dic 2026):** nada de imagen quieta al inicio. Todo reel arranca con movimiento, la cara de Juan o una frase fuerte en el PRIMER segundo. Los flyers de "Hoy juega"/resultados van mejor en historias o carrusel, o con la voz de Juan desde el segundo 1. Los datos mostraron que con imagen quieta se iba el 65-79 % de la gente en 3 s.
 - **Jugadores:** sale su foto cuando Juan lo nombra. No descargar fotos de jugadores: pídeselas a Juan con tiempo.
 - **Niños:** son los protagonistas de las coberturas, pero sus caras se difuminan si se ven de frente. No nombrar ni etiquetar menores. Las fotos de Juan van al final.
 - **Patrocinantes:** logos grandes, o 8 s de flyers a pantalla completa. Cegarra Professional Service siempre, más uno que rota.
@@ -69,6 +69,12 @@ Clonar: `git clone https://github.com/dimelocegarra-wq/dimelocegarratv-web.git`
   - @dimecegarra @cegarrajuan81
 - **Datos y horarios:** verificados en 2 fuentes, nunca de memoria. Las horas van en ET.
 - **Confidencial:** lo que el organizador del YWC contó en confianza no se publica.
+
+## Estructura 2027 (aprobada el 30 dic 2026)
+- El centro es Juan: su cara, su voz y su opinión de coach (30-60 s). Es el formato que más retiene (31-42 % de salida en 3 s, 15-21 s de visionado medio).
+- Historias con lección de fútbol formativo (tipo "Se quedó sin Mundial por culpa de su papá"): se comparten.
+- Juan NO puede grabar un reel diario: planificar pocas grabaciones bien aprovechadas, y meter los capítulos de "¿De quién es el sueño?".
+- Cerrar pidiendo que lo manden por mensaje ("Mándaselo a ese papá que…"), además del CTA de siempre.
 
 ## Cápsulas "¿Sabías que...?"
 - Temas de noticia fresca.

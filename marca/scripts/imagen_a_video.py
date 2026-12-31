@@ -3,8 +3,8 @@
 
 Uso:  python3 imagen_a_video.py FLYER.jpg SALIDA.mp4 [segundos=18]
 
-Regla de Juan: la imagen completa y QUIETA 4 s, luego un acercamiento suave
-(máx. 7 %), fondo desenfocado detrás, canción a 0.7, y al final el cierre oficial.
+Regla nueva (30 dic 2026): movimiento desde el primer segundo, nada de imagen quieta;
+acercamiento suave (máx. 7 %), fondo desenfocado detrás, canción a 0.7, y al final el cierre oficial.
 Se ejecuta desde la carpeta raíz del repositorio (usa marca/...).
 """
 import sys, subprocess, os, cv2, numpy as np
@@ -36,7 +36,7 @@ p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt
                       "-c:a", "aac", "-ar", "48000", "-ac", "2", tmp], stdin=subprocess.PIPE)
 for i in range(int(dur * FPS)):
     t = i / FPS
-    k = 0 if t < 4 else min(1, (t - 4) / (dur - 4))
+    k = min(1, t / dur)
     z = 1 + 0.07 * (k * k * (3 - 2 * k))
     fw, fh = int(fg.shape[1] * z), int(fg.shape[0] * z)
     f = cv2.resize(fg, (fw, fh), interpolation=cv2.INTER_LINEAR)
